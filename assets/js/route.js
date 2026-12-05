@@ -26,7 +26,9 @@ function animate(root) {
   anim = requestAnimationFrame(step);
 }
 
-var vHome = document.getElementById('v-home'), vProg = document.getElementById('v-progress');
+var vHome = document.getElementById('v-home'),
+    vGuide = document.getElementById('v-guide'),
+    vProg = document.getElementById('v-progress');
 
 var totalBox = document.querySelector('.total');
 if(totalBox) {
@@ -47,14 +49,21 @@ vHome.querySelectorAll('section').forEach(function(s){ spy.observe(s); });
 
 function route(){
   var h = (location.hash || '#home').slice(1);
-  var prog = (h === 'progress');
-  vHome.classList.toggle('on', !prog);
+  var prog = h === 'progress';
+  var guide = h === 'guide';
+  var isHome = !prog && !guide;
+
+  vHome.classList.toggle('on', isHome);
+  vGuide.classList.toggle('on', guide);
   vProg.classList.toggle('on', prog);
-  
+
   if(prog){
     setActive('progress');
     window.scrollTo({top: 0, behavior: 'auto'});
     animate(vProg);
+  } else if(guide){
+    setActive('guide');
+    window.scrollTo({top: 0, behavior: 'auto'});
   } else {
     var el = document.getElementById(h);
     requestAnimationFrame(function(){
@@ -65,5 +74,21 @@ function route(){
   }
 }
 
+document.querySelectorAll('[data-guide-tab]').forEach(function(tab){
+  tab.addEventListener('click', function(){
+    var selected = tab.dataset.guideTab;
+    document.querySelectorAll('[data-guide-tab]').forEach(function(item){
+      var active = item === tab;
+      item.classList.toggle('on', active);
+      item.setAttribute('aria-selected', String(active));
+      item.tabIndex = active ? 0 : -1;
+    });
+    document.querySelectorAll('[data-guide-panel]').forEach(function(panel){
+      panel.hidden = panel.dataset.guidePanel !== selected;
+    });
+  });
+});
+
 window.addEventListener('hashchange', route);
+window.addEventListener('DOMContentLoaded', route);
 route();

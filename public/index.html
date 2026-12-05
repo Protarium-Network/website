@@ -5,21 +5,32 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Protarium Network</title>
 <link rel="icon" href="assets/img/favicon.png">
-<link rel="stylesheet" href="assets/css/web.css">
-<link rel="stylesheet" href="assets/css/models.css">
+<link rel="stylesheet" href="assets/css/web.css?v=17">
 <script type="module" src="https://ajax.googleapis.com/ajax/libs/model-viewer/3.4.0/model-viewer.min.js"></script>
 </head>
 <body>
-<canvas id="snow"></canvas>
+
+<canvas id="particles" aria-hidden="true"></canvas>
 
 <nav>
   <a href="#home" class="logo">Protarium <span>Network</span></a>
-  <div>
+  <div class="nav-links">
     <a href="#home" data-p="home" class="on">Home</a>
-    <a href="#install" data-p="install">Install</a>
+    <a href="#guide" data-p="guide">Guide</a>
     <a href="#progress" data-p="progress">Progress</a>
-    <a href="#faq" data-p="faq">FAQ</a>
     <a href="https://ko-fi.com/protarium" target="_blank" data-p="donate">Donate</a>
+    <label class="language-picker" aria-label="Language">
+      <span aria-hidden="true">文</span>
+      <select id="language-select" aria-label="Language">
+        <option value="en">English</option>
+        <option value="fr">Français</option>
+        <option value="it">Italiano</option>
+        <option value="de">Deutsch</option>
+        <option value="es">Español</option>
+        <option value="ja">日本語</option>
+        <option value="zh">中文</option>
+      </select>
+    </label>
   </div>
 </nav>
 
@@ -27,146 +38,171 @@
 
   <div class="view on" id="v-home">
     <section id="home">
-      <h1>Protarium <span>Network</span></h1>
-      <p class="sub">A replacement network to play Black Ops 2 online on Wii U, plus other games that Pretendo doesn’t support.</p>
-
-      <div class="center">
-        <div class="label">Connected players</div>
-        <div class="online"><span class="pd" id="pd"></span><span id="pc">Loading...</span></div>
+      <div class="hero">
+        <div class="hero-copy">
+          <h1>Unsupported game servers<br><span>Are back here.</span></h1>
+          <p class="sub">A replacement network to play Black Ops 2 online on Wii U, plus other games that Pretendo doesn’t support.</p>
+          <div class="hero-actions">
+            <a class="button button-primary" href="#guide">How can I join Protarium</a>
+            <a class="button button-quiet" href="#progress">See game progress</a>
+          </div>
+        </div>
+        <div class="hero-aside">
+          <div class="hero-art"><img src="assets/img/games/bo2.jpg" alt="Black Ops 2"><span>BLACK OPS 2 <i>BACK IN THE GAME</i></span></div>
+          <div class="online-card">
+            <div class="online-heading"><span class="pd" id="pd"></span><span>PLAYERS ONLINE</span></div>
+            <div class="online" id="pc">Loading...</div>
+          </div>
+        </div>
       </div>
 
       <div class="total">
-        <h2>Global progress</h2>
+        <div class="total-copy"><h2>One game at a time</h2><p>See what’s working and what we’re still building.</p><a href="#progress">View all game progress <span>→</span></a></div>
         <div class="box"><svg viewBox="0 0 120 120"><circle class="bg" cx="60" cy="60" r="54"/><circle class="fg" data-v="85" cx="60" cy="60" r="54"/></svg><span class="val n" data-v="85">85%</span></div>
-        <p>Overall progress of the project</p>
-        <a href="#progress">See the progress of each game →</a>
       </div>
 
       <div class="models-section-container">
-        <h3>Which platforms are available for use with Protarium?</h3>
+        <div class="section-heading"><h3>Supported platform</h3><p>All platforms compatible with Protarium.</p></div>
         <div class="models-grid">
 
-            <div class="model-card">
+            <a class="model-card" href="/#guide" aria-label="Nintendo 3DS — voir le guide">
                 <h4>Nintendo 3DS</h4>
                 <div class="model-container">
                     <model-viewer 
-                        src="assets/3D/3ds/new_nintendo_3ds_xl.glb" 
+                        src="assets/3d/3ds/new_nintendo_3ds_xl.glb" 
                         alt="3DS" 
                         loading="lazy"
+                        camera-orbit="180deg 75deg auto"
                         auto-rotate 
-                        rotation-per-second="60deg" 
+                        rotation-per-second="57deg" 
                         disable-zoom 
                         disable-pan 
                         interaction-prompt="none">
                     </model-viewer>
                 </div>
-            </div>
+            </a>
 
-            <div class="model-card">
+            <a class="model-card" href="/#guide" aria-label="Nintendo Wii U — voir le guide">
                 <h4>Nintendo Wii U</h4>
                 <div class="model-container">
                     <model-viewer 
-                        src="assets/3D/wiiu/wiiu.glb" 
+                        src="assets/3d/wiiu/nintendo_wiiu.glb" 
                         alt="Wii U" 
                         loading="lazy"
                         auto-rotate 
-                        rotation-per-second="60deg" 
+                        rotation-per-second="57deg" 
                         disable-zoom 
                         disable-pan 
                         interaction-prompt="none">
                     </model-viewer>
                 </div>
-            </div>
+            </a>
 
-            <div class="model-card">
+            <a class="model-card" href="/#guide" aria-label="PC avec Cemu — voir le guide">
                 <h4>PC (Cemu Emulator)</h4>
                 <div class="model-container">
                     <model-viewer 
-                        src="assets/3D/laptop/macbook.glb" 
+                        src="assets/3d/pc/apple_ii_computer.glb" 
                         alt="PC Emulator"
                         loading="lazy"
                         auto-rotate 
-                        rotation-per-second="60deg" 
+                        rotation-per-second="57deg" 
                         disable-zoom 
                         disable-pan 
                         interaction-prompt="none">
                     </model-viewer>
                 </div>
-            </div>
+            </a>
         </div>
       </div>
 
-      <div class="box2">
-        <h3>Team</h3>
-        <div class="member">
-          <div class="av"><img src="assets/img/team/katsu.jpg" alt="Katsu" style="width: 100%; height: 100%; object-fit: cover; border-radius: 50%;"></div>
-          <div><b>Katsu</b><br><span>Owner</span></div>
+      <section class="box2" aria-labelledby="team-title">
+        <div class="team-intro">
+          <span class="eyebrow">PROTARIUM TEAMS</span>
+          <h3 id="team-title">A small crew with a big heart!</h3>
+          <p>We created Protarium Network because it's a project designed to delight the community by making games that haven't been created yet free and accessible.</p>
         </div>
-        <div class="member">
-          <div class="av"><img src="assets/img/team/cedkechat.gif" alt="cedkeChat" style="width: 100%; height: 100%; object-fit: cover; border-radius: 50%;"></div>
-          <div><b>cedkeChat</b><br><span>Lead Developer</span></div>
+        <div class="team-grid">
+          <article class="member">
+            <div class="av"><img src="assets/img/team/katsu.webp" alt="Katsu"></div>
+            <div class="member-info">
+              <span class="member-role">PROJECT FOUNDER</span>
+              <b>Katsu</b>
+              <p>Owner and lead developer of Protarium Network.</p>
+            </div>
+          </article>
+          <article class="member">
+            <div class="av"><img src="assets/img/team/cedkechat.webp" alt="cedkeChat"></div>
+            <div class="member-info">
+              <span class="member-role">DEVELOPMENT</span>
+              <b>cedkeChat</b>
+              <p>Lead developer of Protarium Network.</p>
+            </div>
+          </article>
         </div>
-      </div>
+      </section>
+
     </section>
 
     <section id="faq">
-      <h2>FAQ</h2>
-      <details><summary>What is Protarium?</summary><p>Protarium is an alternative online service for Wii U &amp; 3DS that supports games not covered by Pretendo (such as Black Ops 2 and others) and you can even use it with your Pretendo account!</p></details>
-      <details><summary>Are we affiliated with Nintendo?</summary><p>No, we are not. Protarium Network is an independent fan project with no connection to Nintendo, Pretendo or Activision.</p></details>
+      <div class="section-heading"><h2>A few common questions</h2></div>
+      <details><summary>What is Protarium?</summary><p>Protarium is an alternative online service for Nintendo Wii U &amp; Nintendo 3DS that supports games not covered by Pretendo (such as Black Ops 2 and others) and you can even use it with your Pretendo account!</p></details>
+      <details><summary>Are we affiliated with Nintendo or Pretendo?</summary><p>No, we are not. Protarium Network is an independent fan project with no connection to Nintendo, Pretendo, Activision or Ubisoft or any other company.</p></details>
       <details><summary>Can i use it even if i'm banned from Pretendo?</summary><p>Unfortunately, we assume that if you are banned from Pretendo, you will not be able to use our services.</p></details>
+      <details><summary>Does Protarium collect our data?</summary><p>No, we do not collect any data, only Pretendo holds your PNID account data. The only information we obtain relates to elements such as rooms, leaderboards, or other similar data.</p></details>
+      <details><summary>I have a problem with Protarium?</summary><p>If you have a problem, join our Discord and please create a ticket.</p></details>
     </section>
   </div>
 
-  <div class="view" id="v-install">
-    <section style="padding-top:50px">
-      <h2>Installation Guide</h2>
+  <div class="view" id="v-guide">
+    <section class="page-intro">
+      <div class="section-heading"><h2>Setup Guide</h2></div>
       <p class="t">Choose your platform below to learn how to set up and connect to Protarium Network.</p>
 
-      <div class="install-grid" style="display:grid; gap:16px; margin-top:24px;">
-
-        <div class="wcard">
-          <h3>Nintendo Wii U</h3>
-          <p class="t" style="margin-bottom:12px;">Requirements: A modded Wii U with Aroma or Tiramisu environment.</p>
-          <ol style="padding-left:20px; color:var(--mut); font-size:14px; display:flex; flex-direction:column; gap:6px;">
-            <li>Ensure your console is homebrewed using Aroma.</li>
-            <li>Download the latest plugin/patch files from our official repository.</li>
-            <li>Place the files into your SD card under the appropriate plugin folder.</li>
-            <li>Boot up your Wii U, launch your game (like Black Ops 2) and enjoy online play!</li>
-          </ol>
+      <div class="platform-guides">
+        <div class="guide-tabs" role="tablist" aria-label="Platform setup guides">
+          <button class="guide-tab on" id="tab-3ds" type="button" role="tab" aria-selected="true" aria-controls="guide-panel-3ds" data-guide-tab="3ds">Nintendo 3DS</button>
+          <button class="guide-tab" id="tab-wiiu" type="button" role="tab" aria-selected="false" aria-controls="guide-panel-wiiu" data-guide-tab="wiiu" tabindex="-1">Nintendo Wii U</button>
+          <button class="guide-tab" id="tab-cemu" type="button" role="tab" aria-selected="false" aria-controls="guide-panel-cemu" data-guide-tab="cemu" tabindex="-1">PC (Cemu)</button>
         </div>
-
-        <div class="wcard">
+        <div class="guide-panel wcard" id="guide-panel-3ds" role="tabpanel" aria-labelledby="tab-3ds" data-guide-panel="3ds">
           <h3>Nintendo 3DS</h3>
-          <p class="t" style="margin-bottom:12px;">Requirements: A modded 3DS system running Luma3DS.</p>
-          <ol style="padding-left:20px; color:var(--mut); font-size:14px; display:flex; flex-direction:column; gap:6px;">
-            <li>Make sure your Luma3DS firmware is up to date.</li>
-            <li>Download the Protarium configuration files for 3DS.</li>
-            <li>Copy the files onto your SD card root/plugin directory.</li>
-            <li>Open the plugin loader menu on your console and activate the network redirection.</li>
+          <p class="t">Requirements: a modded 3DS with Luma3DS.</p>
+          <ol>
+            <li>Soon.</li>
           </ol>
         </div>
-
-        <div class="wcard">
+        <div class="guide-panel wcard" id="guide-panel-wiiu" role="tabpanel" aria-labelledby="tab-wiiu" data-guide-panel="wiiu" hidden>
+          <h3>Nintendo Wii U</h3>
+          <p class="t">Requirements: a modded Wii U with Aroma.</p>
+          <ol>
+            <li>Set up Aroma on your Wii U.</li>
+            <li>Download the latest Protarium plugin.</li>
+            <li>Copy the files and place in <code>wiiu/environments/aroma</code> on your SD Card, then put the .wps file into the "Plugins" folder and the .wms file into the "Modules".</li>
+            <li>Start your Wii U, activate the plugin, and enjoy!</li>
+          </ol>
+        </div>
+        <div class="guide-panel wcard" id="guide-panel-cemu" role="tabpanel" aria-labelledby="tab-cemu" data-guide-panel="cemu" hidden>
           <h3>PC (Cemu Emulator)</h3>
-          <p class="t" style="margin-bottom:12px;">Requirements: Cemu Emulator installed and configured on Windows/Linux.</p>
-          <ol style="padding-left:20px; color:var(--mut); font-size:14px; display:flex; flex-direction:column; gap:6px;">
-            <li>Open your Cemu emulator settings directory.</li>
-            <li>Configure your network profile to link with the Protarium replacement servers.</li>
-            <li>Ensure your account credentials match your network profile setup.</li>
-            <li>Launch your game through Cemu and connect online.</li>
+          <p class="t">Requirements: Cemu installed and configured on Windows or Linux.</p>
+          <ol>
+            <li>Download the cemu-network file from our GitHub</li>
+            <li>Add it to your Cemu emulator.</li>
+            <li>Launch Cemu, then set up custom networking</li>
+            <li>Then launch a game and enjoy!</li>
           </ol>
         </div>
-
       </div>
     </section>
   </div>
 
   <div class="view" id="v-progress">
-    <section id="progress" style="padding-top:50px">
-      <h2>Progress</h2>
+    <section id="progress" class="page-intro">
+      <div class="section-heading"><h2>Game progress</h2></div>
       <p class="t">The development progress of every game on the network.</p>
 
       <div class="games"></div>
+
 
       <div class="wcard"><p class="t">More games will be added here soon.</p></div>
     </section>
@@ -185,14 +221,15 @@
         <a href="https://x.com/Protarium-Network" target="_blank" rel="noopener">X</a>
       </div>
     </div>
-    <div class="copy">© 2026 Protarium Network. Independent fan project, not affiliated with Nintendo, Pretendo or Activision.</div>
+    <div class="copy">© 2026 Protarium Network. Independent fan project, not affiliated with Nintendo, Pretendo, Activision or Ubisoft or other.</div>
   </div>
 </footer>
 
 <script src="assets/js/playercount.js" defer></script>
 <script src="assets/js/progress.js" defer></script>
 <script src="assets/js/route.js" defer></script>
-<script src="assets/js/snow.js" defer></script>
+<script src="assets/js/particles.js" defer></script>
+<script src="assets/js/language.js" defer></script>
 
 </body>
 </html>

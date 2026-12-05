@@ -4,7 +4,7 @@ async function fetchPlayerCount() {
 
   try {
     const response = await fetch('/api/players');
-    if (!response.ok) throw new Error('Erreur HTTP');
+    if (!response.ok) throw new Error('HTTP Error: ' + response.status);
     
     const games = await response.json();
     let totalPlayers = 0;
@@ -19,14 +19,16 @@ async function fetchPlayerCount() {
     }
 
     if (pcElement) {
-      pcElement.textContent = totalPlayers + (totalPlayers === 1 ? ' player' : ' players');
+      pcElement.textContent = window.formatPlayerCount
+        ? window.formatPlayerCount(totalPlayers)
+        : totalPlayers + (totalPlayers === 1 ? ' player' : ' players');
     }
     if (pdElement) {
       pdElement.className = 'pd' + (totalPlayers > 0 ? ' on' : '');
     }
 
   } catch (error) {
-    console.error('Erreur player count:', error);
+    console.error('Error fetching player count:', error);
     if (pcElement) {
       pcElement.textContent = '0 players';
     }
